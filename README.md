@@ -63,9 +63,21 @@ https://pbs.twimg.com/media/N2AB?format=jpg&name=large
 
 1. 把 `extension-firefox/` 里的 `manifest.json` 和 `background.js` 打包为 zip，
    两个文件必须位于压缩包根目录。
-2. 在 [AMO Developer Hub](https://addons.mozilla.org/developers/) 提交新扩展，
+2. 在 [AMO Developer Hub](https://addons.mozilla.org/developers/) 提交，
    分发方式选「On your own site / unlisted（自己分发）」，上传 zip。
+   unlisted 走自动校验签名，不做公开上架的人工编辑审核。
 3. 自动签名完成后下载 `.xpi`，按上文方法安装。
+
+注意 add-on ID（GUID）与版本号：
+
+- 本仓库扩展已在 AMO 签名，`gecko.id` 与原作者的 AMO 记录绑定。
+  **原作者更新**：在 Developer Hub 打开已有扩展上传新版本（版本号须高于
+  1.0.1），不要重新「提交新扩展」——同一 GUID 重复提交会报
+  「Duplicate add-on ID found」。
+- **克隆后用自己的账号签名**：先修改或删除
+  `browser_specific_settings.gecko.id`，沿用他人 GUID 会被拒绝。
+- 「重复」审核主要针对公开上架（listed）时照搬他人扩展的代码/名称；
+  功能相似、或自己代码的 unlisted 自分发签名不受此限制。
 
 ## 不生效时检查
 
