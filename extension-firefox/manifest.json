@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "X/Twitter 图片默认原图",
+  "version": "1.0.1",
+  "description": "在新标签页打开 X/Twitter 图片时，自动把 URL 的 name 参数改为 orig。",
+  "permissions": ["webNavigation", "tabs"],
+  "host_permissions": ["https://pbs.twimg.com/*"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{b5e54264-dd77-466f-8882-a6ad3b16369c}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
